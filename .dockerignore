@@ -1,0 +1,10 @@
+.env
+.venv
+.cache
+out
+docs
+tests
+fixtures
+scripts
+**/__pycache__
+.git

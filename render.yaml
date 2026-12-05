@@ -1,0 +1,17 @@
+# One-click Render deploy (free plan): Dashboard -> New -> Blueprint -> pick this repo.
+# Render asks for the values marked sync: false; they are stored as secrets, never in git.
+services:
+  - type: web
+    name: advisor-stock-briefing
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_CHAT_MODEL
+        value: gemini-3.1-flash-lite
+      - key: AI_BRIEFINGS_PER_DAY
+        value: "9"          # free Gemini tier ~20 requests/day/model; each briefing uses 2
+      - key: SEC_USER_AGENT
+        sync: false         # e.g. "AdvisorStockBriefing you@example.com" (SEC asks bots to identify themselves)

@@ -4,6 +4,23 @@ Enter a US ticker, get a **cited briefing** for a wealth advisor: delayed quote,
 with year-over-year changes, and AI-summarized risks and MD&A from the latest 10-K/10-Q. Every claim carries an
 exact source quote and link, and is labelled **Verified** or **Needs review**. No buy/sell/hold advice.
 
+**Pitch deck:** [docs/demo__deck.pdf](docs/demo__deck.pdf) · **Results (eval + 50-company UI test):** [docs/RESULTS.md](docs/RESULTS.md)
+
+## Demo
+
+![Demo: AAPL briefing](docs/screenshots/demo.gif)
+
+20-second walkthrough ([MP4](docs/screenshots/demo.mp4)): type a ticker, get the briefing, open a claim's sources, filter
+to *Needs review*. The briefing was pre-loaded from the server cache; a cold run takes ~10–70 s.
+
+| Cited, verified claims | Needs-review filter |
+|---|---|
+| ![Claims](docs/screenshots/03_cited_claims.png) | ![Needs review](docs/screenshots/04_needs_review.png) |
+| **Briefing overview** | **Edge case: ETF with no XBRL financials** |
+| ![Overview](docs/screenshots/02_briefing_top.png) | ![SPY](docs/screenshots/06_edge_case_etf.png) |
+
+Mobile: [05_mobile.png](docs/screenshots/05_mobile.png) · Home: [01_home.png](docs/screenshots/01_home.png)
+
 ```
 ticker -> SEC CIK -> yfinance quote (may be delayed)
                   -> EDGAR latest 10-K/10-Q -> Risk Factors, MD&A text
@@ -93,7 +110,25 @@ RUN_LIVE=1 .venv/bin/python -m pytest -q tests/test_live.py
 | `GEMINI_CHAT_MODEL` | `gemini-3.5-flash` | Summary model |
 | `GEMINI_VERIFIER_MODEL` | = chat model | Second-opinion verifier model |
 | `SEC_USER_AGENT` | generic demo string | SEC asks for `AppName contact@domain` |
-| `PORT` (run.sh only) | `8000` | Server port |
+| `PORT` | `8000` | Server port |
+| `AI_BRIEFINGS_PER_DAY` | unset (no cap) | Max AI briefings per day for a public demo; after that, computed SEC figures only |
+
+## Deploy for free (Render)
+
+The repo includes a `Dockerfile` and `render.yaml`. The Gemini key is entered in Render as a secret: it is never
+in git or in the image, and visitors never see it.
+
+1. Sign in at https://render.com with GitHub (free plan; no card needed).
+2. **New → Blueprint** → pick this repo → Render reads `render.yaml`.
+3. Paste your `GEMINI_API_KEY` (and a `SEC_USER_AGENT` like `AdvisorStockBriefing you@example.com`) → **Apply**.
+4. After the build (~3–5 min) you get a URL like `https://advisor-stock-briefing.onrender.com`.
+
+Notes: free instances sleep after ~15 min idle (first visit then takes ~30–60 s). `AI_BRIEFINGS_PER_DAY=9` keeps
+visitors within the free Gemini quota; after the cap the app still serves SEC-computed figures. The same image runs
+on Hugging Face Spaces (Docker, set `PORT=7860`), Google Cloud Run, or Koyeb.
+
+> Never commit `.env` or paste the key into code. If you clone this repo, use your own free key from
+> https://aistudio.google.com/apikey.
 
 ## Project layout
 
@@ -120,6 +155,7 @@ RUN_LIVE=1 .venv/bin/python -m pytest -q tests/test_live.py
 
 ## Known limitations
 
+- US-GAAP 10-K/10-Q filers only: foreign filers (20-F, IFRS), funds and ETFs show no financials, with the reason.
 - Section extraction is heading-based; unusual filing layouts can miss a section (reported under *Missing data*).
 - The quote is labelled *may be delayed*; it is not suitable for trading decisions.
 - Long sections are capped before the LLM sees them, so the summary may not cover the end of a long Risk Factors section.

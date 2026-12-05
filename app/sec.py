@@ -25,6 +25,10 @@ class UnknownTickerError(SecError):
     pass
 
 
+class NotFoundError(SecError):
+    pass
+
+
 def _get(url: str, *, as_json: bool):
     global _last_call
     key = hashlib.sha256(url.encode()).hexdigest()[:24]
@@ -37,6 +41,8 @@ def _get(url: str, *, as_json: bool):
             time.sleep(wait)
         r = requests.get(url, headers={"User-Agent": USER_AGENT}, timeout=30)
         _last_call = time.time()
+        if r.status_code == 404:
+            raise NotFoundError(f"SEC returned 404 for {url}")
         if r.status_code != 200:
             raise SecError(f"SEC returned {r.status_code} for {url}")
         raw = r.text

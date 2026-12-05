@@ -75,7 +75,7 @@ def _llm_claims(summary_llm, docs: list[dict], src_url: dict[str, str]) -> list[
     return out
 
 
-def build_briefing_from_bundle(bundle: dict, summary_llm, verifier_llm) -> BriefingResponse:
+def build_briefing_from_bundle(bundle: dict, summary_llm, verifier_llm, *, no_llm_reason: str | None = None) -> BriefingResponse:
     missing: list[MissingItem] = []
     miss = lambda field, reason: missing.append(MissingItem(field=field, reason=reason))  # noqa: E731
     company = Company(**bundle["company"])
@@ -131,7 +131,7 @@ def build_briefing_from_bundle(bundle: dict, summary_llm, verifier_llm) -> Brief
     # 2. LLM summary of filing sections
     summary_name = None
     if summary_llm is None:
-        miss("llm_summary", "No LLM API key configured; only computed financial claims are shown.")
+        miss("llm_summary", no_llm_reason or "No LLM API key configured; only computed financial claims are shown.")
     elif not docs:
         miss("llm_summary", "No filing sections available to summarize.")
     else:
@@ -149,7 +149,7 @@ def build_briefing_from_bundle(bundle: dict, summary_llm, verifier_llm) -> Brief
     verifier_name = verifier_llm.name if verifier_llm and any(c.verification.llm_check != "skipped" for c in claims) else None
     if verifier_name is None:
         why = next((n for c in claims for n in c.verification.notes if n.startswith("Verifier LLM unavailable")), "")
-        miss("llm_verifier", why or "Verifier LLM unavailable; claims were not independently checked.")
+        miss("llm_verifier", (no_llm_reason and "AI verifier skipped: " + no_llm_reason) or why or "Verifier LLM unavailable; claims were not independently checked.")
     n_ok = sum(c.verification.status == "verified" for c in claims)
 
     return BriefingResponse(
@@ -159,8 +159,8 @@ def build_briefing_from_bundle(bundle: dict, summary_llm, verifier_llm) -> Brief
         guardrail=guardrail, missing_data=missing, models=Models(summary=summary_name, verifier=verifier_name))
 
 
-def build_briefing(ticker: str) -> BriefingResponse:
+def build_briefing(ticker: str, *, use_llm: bool = True, no_llm_reason: str | None = None) -> BriefingResponse:
     bundle = data.build_bundle(ticker)
-    clients = llm.default_clients()
+    clients = llm.default_clients() if use_llm else None
     summary, verifier = clients if clients else (None, None)
-    return build_briefing_from_bundle(bundle, summary, verifier)
+    return build_briefing_from_bundle(bundle, summary, verifier, no_llm_reason=no_llm_reason)

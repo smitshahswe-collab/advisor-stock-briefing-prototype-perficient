@@ -15,6 +15,8 @@ METRICS = {
 }
 PERIOD_DAYS = {"annual": (350, 380), "quarter": (80, 100)}  # excludes 6- and 9-month YTD facts
 ALLOWED_FORMS = {"10-K", "10-K/A", "10-Q", "10-Q/A"}
+# Fiscal-year figures only from annual reports: some 10-Qs tag trailing-twelve-month values with a ~365-day period.
+FORMS_BY_KIND = {"annual": {"10-K", "10-K/A"}, "quarter": ALLOWED_FORMS}
 # A period this much older than the freshest period seen for that kind is treated as stale (dropped tag).
 STALE_DAYS = {"annual": 200, "quarter": 120}
 
@@ -28,7 +30,7 @@ def _periods(facts: list[dict], kind: str) -> dict[tuple[str, str], dict]:
     lo, hi = PERIOD_DAYS[kind]
     out: dict[tuple[str, str], dict] = {}
     for f in facts:
-        if f.get("form") not in ALLOWED_FORMS or "start" not in f:
+        if f.get("form") not in FORMS_BY_KIND[kind] or "start" not in f:
             continue
         if not lo <= (_d(f["end"]) - _d(f["start"])).days <= hi:
             continue
@@ -67,8 +69,15 @@ def _point(cik: str, f: dict) -> dict:
 
 def get_financials(cik: str) -> dict:
     url = f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json"
-    gaap = sec.get_json(url).get("facts", {}).get("us-gaap", {})
-    out: dict = {"source_url": url, "metrics": {}}
+    out: dict = {"source_url": url, "metrics": {}, "notes": []}
+    try:
+        gaap = sec.get_json(url).get("facts", {}).get("us-gaap", {})
+    except sec.NotFoundError:
+        out["notes"].append("No SEC XBRL company facts for this filer (typical for funds, ETFs and trusts).")
+        return out
+    if not gaap:
+        out["notes"].append("No US-GAAP XBRL facts (foreign filers report under IFRS on Form 20-F).")
+        return out
     found: dict[tuple[str, str], tuple[str, tuple]] = {}
     for metric, (concepts, unit) in METRICS.items():
         for kind in ("annual", "quarter"):
@@ -79,7 +88,6 @@ def get_financials(cik: str) -> dict:
                     found[(metric, kind)] = (c, pair)
     newest = {k: max((v[1][0]["end"] for (m, kk), v in found.items() if kk == k), default=None)
               for k in ("annual", "quarter")}
-    out["notes"] = []
     for (metric, kind), (concept, (cur, prior)) in found.items():
         unit = METRICS[metric][1]
         if (_d(newest[kind]) - _d(cur["end"])).days > STALE_DAYS[kind]:
@@ -94,4 +102,12 @@ def get_financials(cik: str) -> dict:
             "change": round(cur["val"] - prior["val"], 4) if prior else None,
             "change_pct": pct_change(cur["val"], prior["val"] if prior else None),
         }
+    for metric, (concepts, _) in METRICS.items():
+        kinds = [k for k in ("annual", "quarter") if (metric, k) not in found]
+        if len(kinds) == 2:
+            out["notes"].append(f"{metric}: not reported in SEC XBRL (none of us-gaap:{', '.join(concepts)} found "
+                                "in 10-K/10-Q filings)")
+        elif kinds:
+            src = "10-K (annual report)" if kinds[0] == "annual" else "10-Q (quarterly report)"
+            out["notes"].append(f"{metric}/{kinds[0]}: no {src} value tagged in SEC XBRL")
     return out
