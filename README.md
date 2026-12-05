@@ -4,6 +4,12 @@ Enter a US ticker, get a **cited briefing** for a wealth advisor: delayed quote,
 with year-over-year changes, and AI-summarized risks and MD&A from the latest 10-K/10-Q. Every claim carries an
 exact source quote and link, and is labelled **Verified** or **Needs review**. No buy/sell/hold advice.
 
+### 🔗 Live demo: https://advisor-stock-briefing.onrender.com
+
+Try `AAPL`, `MSFT` or `JPM`. Hosted on Render's free plan: if nobody has visited for ~15 min, the first load takes
+~30–60 s while it wakes up. A new ticker takes ~10–70 s; repeat visits within 10 min are instant. The demo allows
+9 AI briefings per day (free Gemini quota); after that it still shows SEC-computed figures.
+
 **Pitch deck:** [docs/demo__deck.pdf](docs/demo__deck.pdf) · **Results (eval + 50-company UI test):** [docs/RESULTS.md](docs/RESULTS.md)
 
 ## Demo
@@ -13,13 +19,33 @@ exact source quote and link, and is labelled **Verified** or **Needs review**. N
 20-second walkthrough ([MP4](docs/screenshots/demo.mp4)): type a ticker, get the briefing, open a claim's sources, filter
 to *Needs review*. The briefing was pre-loaded from the server cache; a cold run takes ~10–70 s.
 
-| Cited, verified claims | Needs-review filter |
-|---|---|
-| ![Claims](docs/screenshots/03_cited_claims.png) | ![Needs review](docs/screenshots/04_needs_review.png) |
-| **Briefing overview** | **Edge case: ETF with no XBRL financials** |
-| ![Overview](docs/screenshots/02_briefing_top.png) | ![SPY](docs/screenshots/06_edge_case_etf.png) |
+## Screenshots
 
-Mobile: [05_mobile.png](docs/screenshots/05_mobile.png) · Home: [01_home.png](docs/screenshots/01_home.png)
+**Home**
+
+![Home](docs/screenshots/01_home.png)
+
+**Briefing overview**: quote, key metrics, claim verification, period-matched financials
+
+![Briefing overview](docs/screenshots/02_briefing_top.png)
+
+**Cited, verified claims**: every claim shows its checks and source quotes
+
+![Cited claims](docs/screenshots/03_cited_claims.png)
+
+**Needs-review filter**: claims the verifier could not fully confirm
+
+![Needs review](docs/screenshots/04_needs_review.png)
+
+**Edge case**: ETF (SPY) with no XBRL financials, explained instead of guessed
+
+![ETF edge case](docs/screenshots/06_edge_case_etf.png)
+
+**Mobile** (390 px)
+
+<img src="docs/screenshots/05_mobile.png" alt="Mobile view" width="320">
+
+## How it works
 
 ```
 ticker -> SEC CIK -> yfinance quote (may be delayed)
@@ -115,7 +141,7 @@ RUN_LIVE=1 .venv/bin/python -m pytest -q tests/test_live.py
 
 ## Deploy for free (Render)
 
-The repo includes a `Dockerfile` and `render.yaml`. The Gemini key is entered in Render as a secret: it is never
+The live demo above runs this way. The repo includes a `Dockerfile` and `render.yaml`. The Gemini key is entered in Render as a secret: it is never
 in git or in the image, and visitors never see it.
 
 1. Sign in at https://render.com with GitHub (free plan; no card needed).
