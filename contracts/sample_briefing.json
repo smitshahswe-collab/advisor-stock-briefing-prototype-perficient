@@ -1,0 +1,497 @@
+{
+  "schema_version": "1.0",
+  "ticker": "AAPL",
+  "company": {
+    "ticker": "AAPL",
+    "name": "Apple Inc.",
+    "cik": "0000320193",
+    "source_url": "https://www.sec.gov/files/company_tickers.json"
+  },
+  "generated_at": "2026-12-05T16:48:26+00:00",
+  "disclaimer": "For informational purposes only. This briefing summarizes public SEC filings and market data; it is not investment advice and contains no buy, sell, or hold recommendation.",
+  "quote": {
+    "price": 345.69,
+    "currency": "USD",
+    "previous_close": 346.85,
+    "change": -1.16,
+    "change_pct": -0.33,
+    "as_of": "2026-12-04T15:59:00-05:00",
+    "fetched_at": "2026-12-05T16:48:26+00:00",
+    "price_basis": "last 1-minute bar",
+    "label": "Market data via Yahoo Finance (yfinance); may be delayed. Not for trading decisions.",
+    "source_url": "https://finance.yahoo.com/quote/AAPL"
+  },
+  "financials": [
+    {
+      "id": "revenue.annual",
+      "metric": "revenue",
+      "label": "Revenue",
+      "period_kind": "annual",
+      "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "unit": "USD",
+      "current": {
+        "value": 478834000000.0,
+        "start": "2025-09-28",
+        "end": "2026-09-26",
+        "fiscal_year": 2026,
+        "fiscal_period": "FY",
+        "form": "10-K",
+        "filed": "2026-11-03",
+        "accession": "0000320193-26-000026",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.htm"
+      },
+      "prior_year": {
+        "value": 416161000000.0,
+        "start": "2024-09-29",
+        "end": "2025-09-27",
+        "fiscal_year": 2026,
+        "fiscal_period": "FY",
+        "form": "10-K",
+        "filed": "2026-11-03",
+        "accession": "0000320193-26-000026",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.htm"
+      },
+      "change": 62673000000.0,
+      "change_pct": 15.06,
+      "source_id": "xbrl:revenue.annual"
+    },
+    {
+      "id": "revenue.quarter",
+      "metric": "revenue",
+      "label": "Revenue",
+      "period_kind": "quarter",
+      "concept": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+      "unit": "USD",
+      "current": {
+        "value": 109417000000.0,
+        "start": "2026-03-29",
+        "end": "2026-06-27",
+        "fiscal_year": 2026,
+        "fiscal_period": "Q3",
+        "form": "10-Q",
+        "filed": "2026-07-31",
+        "accession": "0000320193-26-000020",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000020/0000320193-26-000020-index.htm"
+      },
+      "prior_year": {
+        "value": 94036000000.0,
+        "start": "2025-03-30",
+        "end": "2025-06-28",
+        "fiscal_year": 2026,
+        "fiscal_period": "Q3",
+        "form": "10-Q",
+        "filed": "2026-07-31",
+        "accession": "0000320193-26-000020",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000020/0000320193-26-000020-index.htm"
+      },
+      "change": 15381000000.0,
+      "change_pct": 16.36,
+      "source_id": "xbrl:revenue.quarter"
+    },
+    {
+      "id": "net_income.annual",
+      "metric": "net_income",
+      "label": "Net income",
+      "period_kind": "annual",
+      "concept": "us-gaap:NetIncomeLoss",
+      "unit": "USD",
+      "current": {
+        "value": 132175000000.0,
+        "start": "2025-09-28",
+        "end": "2026-09-26",
+        "fiscal_year": 2026,
+        "fiscal_period": "FY",
+        "form": "10-K",
+        "filed": "2026-11-03",
+        "accession": "0000320193-26-000026",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.htm"
+      },
+      "prior_year": {
+        "value": 112010000000.0,
+        "start": "2024-09-29",
+        "end": "2025-09-27",
+        "fiscal_year": 2026,
+        "fiscal_period": "FY",
+        "form": "10-K",
+        "filed": "2026-11-03",
+        "accession": "0000320193-26-000026",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.htm"
+      },
+      "change": 20165000000.0,
+      "change_pct": 18.0,
+      "source_id": "xbrl:net_income.annual"
+    },
+    {
+      "id": "net_income.quarter",
+      "metric": "net_income",
+      "label": "Net income",
+      "period_kind": "quarter",
+      "concept": "us-gaap:NetIncomeLoss",
+      "unit": "USD",
+      "current": {
+        "value": 29789000000.0,
+        "start": "2026-03-29",
+        "end": "2026-06-27",
+        "fiscal_year": 2026,
+        "fiscal_period": "Q3",
+        "form": "10-Q",
+        "filed": "2026-07-31",
+        "accession": "0000320193-26-000020",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000020/0000320193-26-000020-index.htm"
+      },
+      "prior_year": {
+        "value": 23434000000.0,
+        "start": "2025-03-30",
+        "end": "2025-06-28",
+        "fiscal_year": 2026,
+        "fiscal_period": "Q3",
+        "form": "10-Q",
+        "filed": "2026-07-31",
+        "accession": "0000320193-26-000020",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000020/0000320193-26-000020-index.htm"
+      },
+      "change": 6355000000.0,
+      "change_pct": 27.12,
+      "source_id": "xbrl:net_income.quarter"
+    },
+    {
+      "id": "eps_diluted.annual",
+      "metric": "eps_diluted",
+      "label": "Diluted EPS",
+      "period_kind": "annual",
+      "concept": "us-gaap:EarningsPerShareDiluted",
+      "unit": "USD/shares",
+      "current": {
+        "value": 8.98,
+        "start": "2025-09-28",
+        "end": "2026-09-26",
+        "fiscal_year": 2026,
+        "fiscal_period": "FY",
+        "form": "10-K",
+        "filed": "2026-11-03",
+        "accession": "0000320193-26-000026",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.htm"
+      },
+      "prior_year": {
+        "value": 7.46,
+        "start": "2024-09-29",
+        "end": "2025-09-27",
+        "fiscal_year": 2026,
+        "fiscal_period": "FY",
+        "form": "10-K",
+        "filed": "2026-11-03",
+        "accession": "0000320193-26-000026",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/0000320193-26-000026-index.htm"
+      },
+      "change": 1.52,
+      "change_pct": 20.38,
+      "source_id": "xbrl:eps_diluted.annual"
+    },
+    {
+      "id": "eps_diluted.quarter",
+      "metric": "eps_diluted",
+      "label": "Diluted EPS",
+      "period_kind": "quarter",
+      "concept": "us-gaap:EarningsPerShareDiluted",
+      "unit": "USD/shares",
+      "current": {
+        "value": 2.02,
+        "start": "2026-03-29",
+        "end": "2026-06-27",
+        "fiscal_year": 2026,
+        "fiscal_period": "Q3",
+        "form": "10-Q",
+        "filed": "2026-07-31",
+        "accession": "0000320193-26-000020",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000020/0000320193-26-000020-index.htm"
+      },
+      "prior_year": {
+        "value": 1.57,
+        "start": "2025-03-30",
+        "end": "2025-06-28",
+        "fiscal_year": 2026,
+        "fiscal_period": "Q3",
+        "form": "10-Q",
+        "filed": "2026-07-31",
+        "accession": "0000320193-26-000020",
+        "filing_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000020/0000320193-26-000020-index.htm"
+      },
+      "change": 0.45,
+      "change_pct": 28.66,
+      "source_id": "xbrl:eps_diluted.quarter"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "section": "financial_performance",
+      "text": "Revenue was $478.83B for the fiscal year ended 2026-09-26, up 15.06% from $416.16B a year earlier.",
+      "origin": "computed",
+      "citations": [
+        {
+          "source_id": "xbrl:revenue.annual",
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+          "quote": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax | 2025-09-28 to 2026-09-26 | 10-K filed 2026-11-03 | 478834000000 USD"
+        },
+        {
+          "source_id": "xbrl:revenue.annual",
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+          "quote": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax | 2024-09-29 to 2025-09-27 | 10-K filed 2026-11-03 | 416161000000 USD"
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "quote_check": "pass",
+        "number_check": "pass",
+        "llm_check": "supported",
+        "notes": []
+      }
+    },
+    {
+      "id": "c2",
+      "section": "financial_performance",
+      "text": "Diluted EPS was $2.02 for the quarter ended 2026-06-27, up 28.66% from $1.57 in the same quarter a year earlier.",
+      "origin": "computed",
+      "citations": [
+        {
+          "source_id": "xbrl:eps_diluted.quarter",
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+          "quote": "us-gaap:EarningsPerShareDiluted | 2026-03-29 to 2026-06-27 | 10-Q filed 2026-07-31 | 2.02 USD/shares"
+        },
+        {
+          "source_id": "xbrl:eps_diluted.quarter",
+          "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+          "quote": "us-gaap:EarningsPerShareDiluted | 2025-03-30 to 2025-06-28 | 10-Q filed 2026-07-31 | 1.57 USD/shares"
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "quote_check": "pass",
+        "number_check": "pass",
+        "llm_check": "supported",
+        "notes": []
+      }
+    },
+    {
+      "id": "c3",
+      "section": "management_discussion",
+      "text": "Management attributes higher Services net sales in fiscal 2026 mainly to advertising and cloud services.",
+      "origin": "llm",
+      "citations": [
+        {
+          "source_id": "10-K:mdna",
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+          "quote": "Services net sales increased during 2026 compared to 2025 primarily due to higher net sales from advertising and cloud services."
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "quote_check": "pass",
+        "number_check": "not_applicable",
+        "llm_check": "supported",
+        "notes": []
+      }
+    },
+    {
+      "id": "c4",
+      "section": "risks",
+      "text": "New U.S. tariffs announced since 2025, and reciprocal tariffs by other countries, are a disclosed risk.",
+      "origin": "llm",
+      "citations": [
+        {
+          "source_id": "10-K:risk_factors",
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+          "quote": "Beginning in the second quarter of 2025, new tariffs were announced on imports to the U.S., including additional tariffs on imports from China mainland, India, Japan, South Korea, Taiwan, Vietnam and the European Union (\"EU\"), among others."
+        }
+      ],
+      "verification": {
+        "status": "verified",
+        "quote_check": "pass",
+        "number_check": "pass",
+        "llm_check": "supported",
+        "notes": []
+      }
+    },
+    {
+      "id": "c5",
+      "section": "risks",
+      "text": "Apple expects its gross margins to decline next year because of price competition.",
+      "origin": "llm",
+      "citations": [
+        {
+          "source_id": "10-K:risk_factors",
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+          "quote": "The Company's products and services are offered in highly competitive global markets characterized by aggressive price competition, downward pressure on gross margins, continual improvement in product performance, and price sensitivity on the part of consumers and businesses."
+        }
+      ],
+      "verification": {
+        "status": "needs_review",
+        "quote_check": "pass",
+        "number_check": "not_applicable",
+        "llm_check": "unsupported",
+        "notes": [
+          "Verifier: the quote describes competitive pressure on margins; it does not state an expectation that margins will decline next year."
+        ]
+      }
+    },
+    {
+      "id": "c6",
+      "section": "management_discussion",
+      "text": "Services gross margin percentage rose 3% in 2026, helped by a different mix of services.",
+      "origin": "llm",
+      "citations": [
+        {
+          "source_id": "10-K:mdna",
+          "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+          "quote": "Services gross margin percentage increased during 2026 compared to 2025 primarily due to a different mix of services, partially offset by higher costs."
+        }
+      ],
+      "verification": {
+        "status": "needs_review",
+        "quote_check": "pass",
+        "number_check": "fail",
+        "llm_check": "unclear",
+        "notes": [
+          "Number 3% not found in the cited quote or in XBRL financials."
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "ticker_map",
+      "kind": "ticker_map",
+      "title": "SEC company_tickers.json",
+      "url": "https://www.sec.gov/files/company_tickers.json",
+      "form": null,
+      "section": null,
+      "filing_date": null,
+      "period_of_report": null,
+      "truncated": false
+    },
+    {
+      "id": "quote",
+      "kind": "market_quote",
+      "title": "Yahoo Finance quote (may be delayed)",
+      "url": "https://finance.yahoo.com/quote/AAPL",
+      "form": null,
+      "section": null,
+      "filing_date": null,
+      "period_of_report": null,
+      "truncated": false
+    },
+    {
+      "id": "xbrl:revenue.annual",
+      "kind": "xbrl_fact",
+      "title": "SEC XBRL company facts - Revenue (annual)",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+      "form": "10-K",
+      "section": null,
+      "filing_date": null,
+      "period_of_report": null,
+      "truncated": false
+    },
+    {
+      "id": "xbrl:revenue.quarter",
+      "kind": "xbrl_fact",
+      "title": "SEC XBRL company facts - Revenue (quarter)",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+      "form": "10-Q",
+      "section": null,
+      "filing_date": null,
+      "period_of_report": null,
+      "truncated": false
+    },
+    {
+      "id": "xbrl:net_income.annual",
+      "kind": "xbrl_fact",
+      "title": "SEC XBRL company facts - Net income (annual)",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+      "form": "10-K",
+      "section": null,
+      "filing_date": null,
+      "period_of_report": null,
+      "truncated": false
+    },
+    {
+      "id": "xbrl:net_income.quarter",
+      "kind": "xbrl_fact",
+      "title": "SEC XBRL company facts - Net income (quarter)",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+      "form": "10-Q",
+      "section": null,
+      "filing_date": null,
+      "period_of_report": null,
+      "truncated": false
+    },
+    {
+      "id": "xbrl:eps_diluted.annual",
+      "kind": "xbrl_fact",
+      "title": "SEC XBRL company facts - Diluted EPS (annual)",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+      "form": "10-K",
+      "section": null,
+      "filing_date": null,
+      "period_of_report": null,
+      "truncated": false
+    },
+    {
+      "id": "xbrl:eps_diluted.quarter",
+      "kind": "xbrl_fact",
+      "title": "SEC XBRL company facts - Diluted EPS (quarter)",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
+      "form": "10-Q",
+      "section": null,
+      "filing_date": null,
+      "period_of_report": null,
+      "truncated": false
+    },
+    {
+      "id": "10-K:risk_factors",
+      "kind": "filing_section",
+      "title": "Form 10-K (filed 2026-11-03) - Item 1A Risk Factors",
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+      "form": "10-K",
+      "section": "risk_factors",
+      "filing_date": "2026-11-03",
+      "period_of_report": "2026-09-26",
+      "truncated": true
+    },
+    {
+      "id": "10-K:mdna",
+      "kind": "filing_section",
+      "title": "Form 10-K (filed 2026-11-03) - Item 7 MD&A",
+      "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+      "form": "10-K",
+      "section": "mdna",
+      "filing_date": "2026-11-03",
+      "period_of_report": "2026-09-26",
+      "truncated": false
+    }
+  ],
+  "verification_summary": {
+    "verified": 4,
+    "needs_review": 2
+  },
+  "guardrail": {
+    "policy": "No buy/sell/hold recommendations, price targets, or allocation advice.",
+    "blocked_claims": 1,
+    "notes": [
+      "Removed 1 summary claim containing recommendation language (\"buy\")."
+    ]
+  },
+  "missing_data": [
+    {
+      "field": "10-Q",
+      "reason": "No 10-Q filed after the latest 10-K (filed 2026-11-03); latest quarter figures come from the prior 10-Q."
+    },
+    {
+      "field": "10-K:risk_factors",
+      "reason": "Section truncated to 80,000 of 86,552 characters for the LLM input."
+    }
+  ],
+  "models": {
+    "summary": "gemini-3.5-flash",
+    "verifier": "gemini-3.5-flash"
+  }
+}

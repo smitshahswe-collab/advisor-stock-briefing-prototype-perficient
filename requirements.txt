@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+requests
+yfinance
+beautifulsoup4
+lxml
+pydantic
+google-genai
+python-dotenv
+pytest
+httpx

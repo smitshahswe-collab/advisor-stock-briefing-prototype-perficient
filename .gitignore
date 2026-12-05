@@ -6,3 +6,5 @@ __pycache__/
 chroma_db/
 .DS_Store
 .cursor/
+.cache/
+out/

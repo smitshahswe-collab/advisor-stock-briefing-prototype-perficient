@@ -1,0 +1,685 @@
+{
+  "$defs": {
+    "Citation": {
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "title": "Source Id",
+          "type": "string"
+        },
+        "url": {
+          "title": "Url",
+          "type": "string"
+        },
+        "quote": {
+          "title": "Quote",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id",
+        "url",
+        "quote"
+      ],
+      "title": "Citation",
+      "type": "object"
+    },
+    "Claim": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "section": {
+          "enum": [
+            "financial_performance",
+            "management_discussion",
+            "risks"
+          ],
+          "title": "Section",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "origin": {
+          "enum": [
+            "computed",
+            "llm"
+          ],
+          "title": "Origin",
+          "type": "string"
+        },
+        "citations": {
+          "items": {
+            "$ref": "#/$defs/Citation"
+          },
+          "minItems": 1,
+          "title": "Citations",
+          "type": "array"
+        },
+        "verification": {
+          "$ref": "#/$defs/Verification"
+        }
+      },
+      "required": [
+        "id",
+        "section",
+        "text",
+        "origin",
+        "citations",
+        "verification"
+      ],
+      "title": "Claim",
+      "type": "object"
+    },
+    "Company": {
+      "additionalProperties": false,
+      "properties": {
+        "ticker": {
+          "title": "Ticker",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "cik": {
+          "pattern": "^\\d{10}$",
+          "title": "Cik",
+          "type": "string"
+        },
+        "source_url": {
+          "title": "Source Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ticker",
+        "name",
+        "cik",
+        "source_url"
+      ],
+      "title": "Company",
+      "type": "object"
+    },
+    "FinancialMetric": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "metric": {
+          "enum": [
+            "revenue",
+            "net_income",
+            "eps_diluted"
+          ],
+          "title": "Metric",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "period_kind": {
+          "enum": [
+            "annual",
+            "quarter"
+          ],
+          "title": "Period Kind",
+          "type": "string"
+        },
+        "concept": {
+          "title": "Concept",
+          "type": "string"
+        },
+        "unit": {
+          "enum": [
+            "USD",
+            "USD/shares"
+          ],
+          "title": "Unit",
+          "type": "string"
+        },
+        "current": {
+          "$ref": "#/$defs/PeriodValue"
+        },
+        "prior_year": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PeriodValue"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "change": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Change"
+        },
+        "change_pct": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Change Pct"
+        },
+        "source_id": {
+          "title": "Source Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "metric",
+        "label",
+        "period_kind",
+        "concept",
+        "unit",
+        "current",
+        "prior_year",
+        "change",
+        "change_pct",
+        "source_id"
+      ],
+      "title": "FinancialMetric",
+      "type": "object"
+    },
+    "Guardrail": {
+      "additionalProperties": false,
+      "properties": {
+        "policy": {
+          "default": "No buy/sell/hold recommendations, price targets, or allocation advice.",
+          "title": "Policy",
+          "type": "string"
+        },
+        "blocked_claims": {
+          "title": "Blocked Claims",
+          "type": "integer"
+        },
+        "notes": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "blocked_claims"
+      ],
+      "title": "Guardrail",
+      "type": "object"
+    },
+    "MissingItem": {
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "title": "Field",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "field",
+        "reason"
+      ],
+      "title": "MissingItem",
+      "type": "object"
+    },
+    "Models": {
+      "additionalProperties": false,
+      "properties": {
+        "summary": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Summary"
+        },
+        "verifier": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Verifier"
+        }
+      },
+      "required": [
+        "summary",
+        "verifier"
+      ],
+      "title": "Models",
+      "type": "object"
+    },
+    "PeriodValue": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "title": "Value",
+          "type": "number"
+        },
+        "start": {
+          "title": "Start",
+          "type": "string"
+        },
+        "end": {
+          "title": "End",
+          "type": "string"
+        },
+        "fiscal_year": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Fiscal Year"
+        },
+        "fiscal_period": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Fiscal Period"
+        },
+        "form": {
+          "title": "Form",
+          "type": "string"
+        },
+        "filed": {
+          "title": "Filed",
+          "type": "string"
+        },
+        "accession": {
+          "title": "Accession",
+          "type": "string"
+        },
+        "filing_url": {
+          "title": "Filing Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "start",
+        "end",
+        "fiscal_year",
+        "fiscal_period",
+        "form",
+        "filed",
+        "accession",
+        "filing_url"
+      ],
+      "title": "PeriodValue",
+      "type": "object"
+    },
+    "Quote": {
+      "additionalProperties": false,
+      "properties": {
+        "price": {
+          "title": "Price",
+          "type": "number"
+        },
+        "currency": {
+          "default": "USD",
+          "title": "Currency",
+          "type": "string"
+        },
+        "previous_close": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Previous Close"
+        },
+        "change": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Change"
+        },
+        "change_pct": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Change Pct"
+        },
+        "as_of": {
+          "title": "As Of",
+          "type": "string"
+        },
+        "fetched_at": {
+          "title": "Fetched At",
+          "type": "string"
+        },
+        "price_basis": {
+          "title": "Price Basis",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "source_url": {
+          "title": "Source Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "price",
+        "previous_close",
+        "change",
+        "change_pct",
+        "as_of",
+        "fetched_at",
+        "price_basis",
+        "label",
+        "source_url"
+      ],
+      "title": "Quote",
+      "type": "object"
+    },
+    "Source": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "filing_section",
+            "xbrl_fact",
+            "market_quote",
+            "ticker_map"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "url": {
+          "title": "Url",
+          "type": "string"
+        },
+        "form": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Form"
+        },
+        "section": {
+          "anyOf": [
+            {
+              "enum": [
+                "risk_factors",
+                "mdna"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Section"
+        },
+        "filing_date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Filing Date"
+        },
+        "period_of_report": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Period Of Report"
+        },
+        "truncated": {
+          "default": false,
+          "title": "Truncated",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "title",
+        "url"
+      ],
+      "title": "Source",
+      "type": "object"
+    },
+    "Verification": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "verified",
+            "needs_review"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "quote_check": {
+          "enum": [
+            "pass",
+            "fail"
+          ],
+          "title": "Quote Check",
+          "type": "string"
+        },
+        "number_check": {
+          "enum": [
+            "pass",
+            "fail",
+            "not_applicable"
+          ],
+          "title": "Number Check",
+          "type": "string"
+        },
+        "llm_check": {
+          "enum": [
+            "supported",
+            "unsupported",
+            "unclear",
+            "skipped"
+          ],
+          "title": "Llm Check",
+          "type": "string"
+        },
+        "notes": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Notes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "status",
+        "quote_check",
+        "number_check",
+        "llm_check"
+      ],
+      "title": "Verification",
+      "type": "object"
+    },
+    "VerificationSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "verified": {
+          "title": "Verified",
+          "type": "integer"
+        },
+        "needs_review": {
+          "title": "Needs Review",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "verified",
+        "needs_review"
+      ],
+      "title": "VerificationSummary",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "ticker": {
+      "title": "Ticker",
+      "type": "string"
+    },
+    "company": {
+      "$ref": "#/$defs/Company"
+    },
+    "generated_at": {
+      "title": "Generated At",
+      "type": "string"
+    },
+    "disclaimer": {
+      "default": "For informational purposes only. This briefing summarizes public SEC filings and market data; it is not investment advice and contains no buy, sell, or hold recommendation.",
+      "title": "Disclaimer",
+      "type": "string"
+    },
+    "quote": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Quote"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "financials": {
+      "items": {
+        "$ref": "#/$defs/FinancialMetric"
+      },
+      "title": "Financials",
+      "type": "array"
+    },
+    "claims": {
+      "items": {
+        "$ref": "#/$defs/Claim"
+      },
+      "title": "Claims",
+      "type": "array"
+    },
+    "sources": {
+      "items": {
+        "$ref": "#/$defs/Source"
+      },
+      "title": "Sources",
+      "type": "array"
+    },
+    "verification_summary": {
+      "$ref": "#/$defs/VerificationSummary"
+    },
+    "guardrail": {
+      "$ref": "#/$defs/Guardrail"
+    },
+    "missing_data": {
+      "items": {
+        "$ref": "#/$defs/MissingItem"
+      },
+      "title": "Missing Data",
+      "type": "array"
+    },
+    "models": {
+      "$ref": "#/$defs/Models"
+    }
+  },
+  "required": [
+    "ticker",
+    "company",
+    "generated_at",
+    "quote",
+    "financials",
+    "claims",
+    "sources",
+    "verification_summary",
+    "guardrail",
+    "missing_data",
+    "models"
+  ],
+  "title": "BriefingResponse",
+  "type": "object"
+}

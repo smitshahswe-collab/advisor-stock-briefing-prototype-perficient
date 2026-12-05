@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Advisor Stock Briefing — Pitch</title>
+<style>
+  @page { size: 13.333in 7.5in; margin: 0; }
+  :root { --navy: #0a1f44; --navy2: #1b3a73; --tint: #eef2f9; --line: #dde4ef; --ink: #1c2840; --mute: #5d6b84; --ok: #137a43; --warn: #8a5300; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Helvetica, Arial, sans-serif; color: var(--ink);
+         -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .slide { width: 13.333in; height: 7.5in; padding: 0.34in 0.45in 0.24in; display: flex; flex-direction: column; background: #fff; overflow: hidden; }
+
+  header { display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 0.16in; border-bottom: 3px solid var(--navy); }
+  .kicker { font-size: 10.5pt; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--navy2); }
+  h1 { margin: 4px 0 0; font-family: "Iowan Old Style", Georgia, serif; font-weight: 600; font-size: 26pt; color: var(--navy); letter-spacing: -.01em; line-height: 1.05; }
+  .by { text-align: right; font-size: 10pt; color: var(--mute); line-height: 1.5; }
+  .by strong { display: block; color: var(--navy); font-size: 12.5pt; }
+
+  .grid { flex: 1; display: grid; grid-template-columns: 1fr 1.55fr 1fr; grid-template-rows: auto 1fr; gap: 0.13in; padding: 0.14in 0; min-height: 0; grid-template-rows: auto auto; }
+  .card { border: 1px solid var(--line); border-radius: 10px; padding: 0.12in 0.16in; background: #fff; }
+  .card.tint { background: var(--tint); border-color: transparent; }
+  h2 { margin: 0 0 8px; font-size: 10.5pt; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--navy); display: flex; align-items: center; gap: 8px; }
+  h2 .n { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--navy); color: #fff; font-size: 9pt; letter-spacing: 0; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  li { font-size: 11.5pt; line-height: 1.35; padding-left: 14px; position: relative; margin-top: 9px; }
+  li::before { content: ""; position: absolute; left: 0; top: .55em; width: 6px; height: 6px; border-radius: 50%; background: var(--navy2); }
+  b { color: var(--navy); }
+
+  /* flow */
+  .flow { display: flex; align-items: stretch; gap: 0; margin-top: 6px; }
+  .step { flex: 1; text-align: center; }
+  .box { background: var(--navy); color: #fff; border-radius: 8px; padding: 9px 6px; font-weight: 700; font-size: 9.5pt; min-height: 0.44in; display: grid; place-items: center; line-height: 1.2; }
+  .box.light { background: #fff; color: var(--navy); border: 1.5px solid var(--navy); }
+  .box.ok { background: var(--ok); }
+  .cap { font-size: 8pt; color: var(--mute); margin-top: 5px; line-height: 1.3; }
+  .arrow { width: 22px; flex: none; display: grid; place-items: start center; padding-top: 0.16in; color: var(--navy2); font-size: 14pt; font-weight: 700; }
+  .proof { display: flex; gap: 10px; margin-top: 12px; }
+  .proof > div { flex: 1; border-top: 2px solid var(--navy); padding-top: 6px; }
+  .proof .v { font-size: 15pt; font-weight: 800; color: var(--navy); font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .proof .l { font-size: 8.8pt; color: var(--mute); }
+
+  /* pilot table */
+  table { width: 100%; border-collapse: collapse; font-size: 9.3pt; margin-top: 2px; }
+  th { text-align: left; font-size: 8.5pt; text-transform: uppercase; letter-spacing: .08em; color: var(--mute); font-weight: 700; padding: 0 0 4px; border-bottom: 1px solid var(--line); }
+  td { padding: 3px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  td:first-child { font-weight: 700; color: var(--navy); width: 34%; }
+  td.t { font-weight: 700; color: var(--ok); white-space: nowrap; text-align: right; }
+  .weeks { display: flex; gap: 4px; margin: 2px 0 8px; }
+  .weeks span { flex: 1; background: var(--navy); color: #fff; font-size: 8.3pt; font-weight: 600; padding: 4px 6px; border-radius: 4px; line-height: 1.2; }
+  .weeks span:nth-child(2) { background: #23477f; } .weeks span:nth-child(3) { background: #3a5f99; } .weeks span:nth-child(4) { background: #5677ad; }
+
+  .ask { background: var(--navy); color: #fff; border-radius: 10px; padding: 0.11in 0.2in; display: flex; align-items: center; gap: 0.25in; }
+  .ask h2 { color: #fff; margin: 0; white-space: nowrap; }
+  .ask ul { display: flex; gap: 0.3in; flex: 1; }
+  .ask li { margin: 0; font-size: 10.5pt; color: #e6ecf7; }
+  .ask li::before { background: #e6c987; }
+  .ask b { color: #fff; }
+  footer { display: flex; justify-content: space-between; font-size: 8pt; color: var(--mute); padding-top: 0.1in; }
+</style>
+</head>
+<body>
+<div class="slide">
+  <header>
+    <div>
+      <div class="kicker">Advisor Stock Briefing · Pilot proposal</div>
+      <h1>From ticker to cited client briefing</h1>
+    </div>
+    <div class="by"><strong>Smit Shah</strong>For CTO · CMO · CFO</div>
+  </header>
+
+  <div class="grid">
+    <!-- Problem -->
+    <section class="card tint">
+      <h2><span class="n">1</span>Problem</h2>
+      <ul>
+        <li>Client prep means reading <b>100+ page</b> SEC filings</li>
+        <li>Generic AI is fast but <b>uncited</b> and can invent numbers</li>
+        <li>One stray "buy" is a <b>compliance issue</b></li>
+      </ul>
+    </section>
+
+    <!-- Solution -->
+    <section class="card">
+      <h2><span class="n">2</span>Solution</h2>
+      <div class="flow">
+        <div class="step"><div class="box light">Ticker</div><div class="cap">e.g. AAPL</div></div>
+        <div class="arrow">→</div>
+        <div class="step"><div class="box">SEC + market</div><div class="cap">Filings, XBRL, quote</div></div>
+        <div class="arrow">→</div>
+        <div class="step"><div class="box">AI summary</div><div class="cap">Quote + link per claim</div></div>
+        <div class="arrow">→</div>
+        <div class="step"><div class="box">Verifier</div><div class="cap">Code + 2nd AI check</div></div>
+        <div class="arrow">→</div>
+        <div class="step"><div class="box ok">Cited briefing</div><div class="cap">Verified / Needs review</div></div>
+      </div>
+      <div class="proof">
+        <div><div class="v">94%</div><div class="l">claims auto-verified (58 of 62)</div></div>
+        <div><div class="v">0</div><div class="l">misquoted sources</div></div>
+        <div><div class="v">0</div><div class="l">advice statements shown</div></div>
+        <div><div class="v">~30 s</div><div class="l">median time per briefing</div></div>
+      </div>
+    </section>
+
+    <!-- Trust -->
+    <section class="card tint">
+      <h2><span class="n">3</span>Trust &amp; guardrails</h2>
+      <ul>
+        <li>Numbers <b>computed in code</b> from SEC data</li>
+        <li>Every quote and figure <b>checked against its source</b></li>
+        <li>Doubtful claims <b>flagged</b>, never hidden</li>
+        <li><b>No buy / sell / hold</b>, ever</li>
+      </ul>
+    </section>
+
+    <!-- Business value -->
+    <section class="card">
+      <h2><span class="n">4</span>Business value</h2>
+      <ul>
+        <li><b>CFO:</b> less prep time per client; cents per briefing</li>
+        <li><b>CMO:</b> consistent, credible client conversations</li>
+        <li><b>CTO:</b> public data, small service, any AI model</li>
+      </ul>
+    </section>
+
+    <!-- Pilot -->
+    <section class="card">
+      <h2><span class="n">5</span>4-week pilot · success metrics</h2>
+      <div class="weeks"><span>Wk 1 · Baseline</span><span>Wk 2 · Live use</span><span>Wk 3 · Live use</span><span>Wk 4 · Decide</span></div>
+      <table>
+        <thead><tr><th>Metric</th><th>How measured</th><th style="text-align:right">Target</th></tr></thead>
+        <tbody>
+          <tr><td>Prep time</td><td>Minutes per stock, before vs. after</td><td class="t">−50%</td></tr>
+          <tr><td>Accuracy</td><td>Compliance spot-check of claims</td><td class="t">≥ 98%</td></tr>
+          <tr><td>Adoption</td><td>Weekly active pilot advisors</td><td class="t">≥ 70%</td></tr>
+          <tr><td>Cost / briefing</td><td>AI + hosting cost per briefing</td><td class="t">&lt; $0.10</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Limitations -->
+    <section class="card tint">
+      <h2><span class="n">6</span>Limitations &amp; next steps</h2>
+      <ul>
+        <li>US companies filing 10-K / 10-Q only</li>
+        <li>Missing sections are flagged, never guessed</li>
+        <li>Prototype speed: 10–70 s per briefing</li>
+        <li><b>Next:</b> enterprise AI, SSO, compliance sign-off</li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="ask">
+    <h2><span class="n" style="background:#e6c987;color:#0a1f44">7</span>The ask</h2>
+    <ul>
+      <li>Approve a <b>4-week pilot</b> with <b>5–10 advisors</b></li>
+      <li><b>Enterprise AI</b> API access</li>
+      <li><b>Compliance reviewer</b> ~2 hrs / week</li>
+      <li><b>Go / no-go</b> decision in week 4</li>
+    </ul>
+  </section>
+
+  <footer>
+    <span>Prototype results, Dec 5, 2026: accuracy eval on 5 companies. Pilot targets are proposals.</span>
+    <span>For informational use only · not investment advice</span>
+  </footer>
+</div>
+</body>
+</html>
